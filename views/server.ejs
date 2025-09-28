@@ -3,150 +3,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Url Shortener</title>
+    <title>URL Shortener</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #1a1a2e;
-            color: #ffffff;
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 118, 117, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.3) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
         }
 
         .container {
-            background-color: #262641;
-            padding: 60px;
-            border-radius: 12px;
-            box-shadow: 0px 0px 20px rgba(0, 128, 255, 0.5);
-            width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            width: min(500px, 90vw);
             text-align: center;
-            animation: fadeIn 1s ease-in-out, pulseBorder 3s infinite;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        @keyframes fadeIn {
+        @keyframes slideUp {
             from {
                 opacity: 0;
-                transform: translateY(-20px);
+                transform: translateY(60px) scale(0.95);
             }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
 
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            animation: bounce 2s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 20px 24px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            background: white;
+            color: #374151;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 20px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 20px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        @keyframes pulseBorder {
-            0% {
-                box-shadow: 0px 0px 20px rgba(0, 128, 255, 0.5);
-            }
-
-            50% {
-                box-shadow: 0px 0px 30px rgba(0, 128, 255, 0.7);
-            }
-
-            100% {
-                box-shadow: 0px 0px 20px rgba(0, 128, 255, 0.5);
-            }
+        .result-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+            font-weight: 500;
         }
 
-        h1 {
-            color: #ffffff;
-            margin-bottom: 30px;
-            font-size: 28px;
-            animation: slideIn 1s ease-in-out;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        label {
-            display: block;
+        .result-url {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
             margin-bottom: 15px;
-            font-size: 22px;
-            font-weight: bold;
-            color: #c7c7e2;
-            animation: fadeIn 1s ease-in-out;
         }
 
-        input[type="text"] {
-            width: 100%;
-            padding: 16px;
-            margin-bottom: 25px;
-            border-radius: 8px;
-            border: 2px solid #333366;
-            background-color: #333366;
-            color: #ffffff;
-            font-size: 20px;
-            transition: border-color 0.3s;
-            animation: slideIn 1s ease-in-out;
+        .result-url a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            flex: 1;
+            word-break: break-all;
         }
 
-        input[type="text"]:focus {
-            border-color: #6a00ff;
-            outline: none;
+        .result-url a:hover {
+            color: #764ba2;
         }
 
-        button {
-            padding: 16px 32px;
-            background-color: #aaff00;
-            color: #0a0909;
+        .copy-btn {
+            background: #667eea;
+            color: white;
             border: none;
+            padding: 8px 16px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 20px;
-            transition: background-color 0.3s;
-            animation: fadeIn 1s ease-in-out;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            white-space: nowrap;
         }
 
-        button:hover {
-            background-color: #4a0082;
-            color: white;
+        .copy-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
         }
 
-        p {
-            margin-top: 25px;
-            font-size: 22px;
-            animation: slideIn 1s ease-in-out;
+        .copy-btn.copied {
+            background: #22c55e;
         }
 
-        a {
-            color: #8cfd14;
-            text-decoration: none;
-            font-weight: bold;
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #64748b;
         }
 
-        a:hover {
-            text-decoration: underline;
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 25px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+            }
+            
+            input[type="text"], .btn {
+                padding: 16px 20px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>URL Shortener YouTube</h1>
+        <div class="logo">🔗</div>
+        <h1>URL Shortener</h1>
+        <p class="subtitle">Transform your long URLs into short, shareable links</p>
+        
         <form action="/shorten" method="post">
-            <label for="longUrl">Enter long URL:</label>
-            <input type="text" id="longUrl" name="longUrl" required>
-            <button type="submit">Shorten</button>
+            <div class="form-group">
+                <label for="longUrl">Enter your URL</label>
+                <div class="input-container">
+                    <input type="text" 
+                           id="longUrl" 
+                           name="longUrl" 
+                           placeholder="https://example.com/very/long/url..." 
+                           required>
+                    <span class="input-icon">🌐</span>
+                </div>
+            </div>
+            <button type="submit" class="btn">✨ Shorten URL</button>
         </form>
+
         <% if(shortUrl) { %>
-        <p>Short Url : <a href="<%= shortUrl %>" target="_blank">
-            <%= shortUrl %>
-        </a>
-            
-         </p> <%} %>
+        <div class="result">
+            <div class="result-label">Your shortened URL is ready!</div>
+            <div class="result-url">
+                <a href="<%= shortUrl %>" target="_blank" id="shortUrl"><%= shortUrl %></a>
+                <button type="button" class="copy-btn" onclick="copyToClipboard()">Copy</button>
+            </div>
+            <div class="stats">
+                <span>📊 Ready to share</span>
+                <span>🚀 Click to open</span>
+            </div>
+        </div>
+        <% } %>
     </div>
+
+    <script>
+        function copyToClipboard() {
+            const url = document.getElementById('shortUrl').textContent;
+            const copyBtn = document.querySelector('.copy-btn');
+            
+            navigator.clipboard.writeText(url).then(() => {
+                copyBtn.textContent = '✓ Copied!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                copyBtn.textContent = '✓ Copied!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('longUrl');
+            const container = document.querySelector('.container');
+            
+            input.addEventListener('focus', () => {
+                container.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', () => {
+                container.style.transform = 'scale(1)';
+            });
+        });
+    </script>
 </body>
 </html>
